@@ -1,11 +1,12 @@
 import Link from "next/link";
+import Logo from "./Logo";
 
 export default function Footer() {
   return (
     <footer className="mt-16 bg-ink text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
         <div>
-          <h2 className="text-xl font-bold">Bechedaw.com</h2>
+         <Logo light />
           <p className="mt-2 text-sm text-white/70">Buy and sell pre-owned goods in your community.</p>
         </div>
         <div className="flex flex-col gap-2 text-sm">

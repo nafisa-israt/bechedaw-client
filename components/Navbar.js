@@ -1,6 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import Logo from "./Logo";
+
+
 
 const links = [
   ["Home", "/"],
@@ -16,7 +19,7 @@ export default function Navbar() {
   return (
     <header className="border-b border-black/10 bg-white">
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-3">
-        <Link href="/" className="text-2xl font-bold text-brand">Bechedaw.com</Link>
+       <Logo />
         <button className="ml-auto lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>☰</button>
         <div className={`${open ? "flex" : "hidden"} w-full flex-col gap-4 lg:flex lg:w-auto lg:flex-1 lg:flex-row lg:items-center`}>
           {links.map(([name, href]) => (
