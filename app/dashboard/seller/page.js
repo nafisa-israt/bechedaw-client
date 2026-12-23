@@ -1,0 +1,1 @@
+import Orders from "@/components/Orders";
