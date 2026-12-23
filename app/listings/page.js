@@ -1,19 +1,50 @@
 import Link from "next/link";
-import Image from "next/image";
+import ListingCard from "@/components/ListingCard";
 import { getData } from "@/lib/api";
 
-export default async function Page({ params }) {
-  const { id } = await params;
-  const item = await getData(`/api/listings/${id}`);
+const box = "rounded-lg border border-black/15 bg-white px-3 py-2 text-sm";
+
+export default async function Page({ searchParams }) {
+  const query = await searchParams;
+  const [result, categories] = await Promise.all([
+    getData(`/api/listings?${new URLSearchParams(query)}`),
+    getData("/api/categories"),
+  ]);
+  const names = Object.fromEntries(categories.map((c) => [c._id, c.name]));
+
   return (
-    <div className="wrap grid gap-8 py-10 md:grid-cols-2">
-      <Image src={item.images[0]} alt={item.title} width={800} height={600} className="card-img rounded" />
-      <div className="space-y-4">
-        <h1 className="text-3xl font-bold">{item.title}</h1>
-        <p className="tag inline-block">৳{item.price.toLocaleString()}</p>
-        <p className="text-sm opacity-60">{item.condition} · {item.location}</p>
-        <p>{item.description}</p>
-        <Link href={`/checkout/${id}`} className="btn btn-fill">Buy Now</Link>
+    <div className="wrap py-8">
+      <form key={JSON.stringify(query)} className="mb-8 flex flex-wrap gap-2">
+        <input name="search" placeholder="Search" defaultValue={query.search} className={box} />
+        <select name="category" defaultValue={query.category} className={box}>
+          <option value="">All categories</option>
+          {categories.map((c) => <option key={c._id} value={c._id}>{c.name}</option>)}
+        </select>
+        <select name="condition" defaultValue={query.condition} className={box}>
+          <option value="">Any condition</option>
+          {["new", "like-new", "used", "refurbished"].map((c) => <option key={c}>{c}</option>)}
+        </select>
+        <input name="location" placeholder="Location" defaultValue={query.location} className={box} />
+        <input name="min" type="number" placeholder="Min price" defaultValue={query.min} className={box} />
+        <input name="max" type="number" placeholder="Max price" defaultValue={query.max} className={box} />
+        <select name="sort" defaultValue={query.sort} className={box}>
+          <option value="newest">Newest</option>
+          <option value="popular">Popular</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+        <button className="rounded-lg bg-brand px-5 text-sm text-white">Apply</button>
+      </form>
+
+      {result.data.length === 0 && <p>No listings found. Try changing the filters.</p>}
+      <div className="grid-cards">
+        {result.data.map((item) => <ListingCard key={item._id} item={item} category={names[item.categoryId]} />)}
+      </div>
+
+      <div className="mt-8 flex justify-center gap-2">
+        {Array.from({ length: result.totalPages }, (_, i) => i + 1).map((n) => (
+          <Link key={n} href={{ query: { ...query, page: n } }} className={`${box} ${n === result.page ? "font-bold text-brand" : ""}`}>{n}</Link>
+        ))}
       </div>
     </div>
   );
