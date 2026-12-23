@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { authClient } from "@/lib/auth-client";
 
 const menus = {
-  admin: [["Overview", "/dashboard/admin"]],
+ admin: ["", "users", "sellers", "listings", "categories", "orders", "payments", "reviews", "analytics"].map((s) => [s || "overview", `/dashboard/admin${s && `/${s}`}`]),
   user: [["Overview", "/dashboard/user"], ["My Orders", "/dashboard/user/orders"], ["Become Seller", "/dashboard/user/become-seller"], ["Profile", "/dashboard/user/profile"]],
   seller: [["Overview", "/dashboard/seller"], ["My Listings", "/dashboard/seller/listings"], ["Add Listing", "/dashboard/seller/listings/create"], ["My Sales", "/dashboard/seller/sales"], ["My Purchases", "/dashboard/seller/orders"], ["Profile", "/dashboard/seller/profile"]],
 };
