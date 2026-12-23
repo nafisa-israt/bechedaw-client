@@ -11,16 +11,18 @@
   "dependencies": {
     "better-auth": "^1.7.31",
     "mongodb": "^7.10.1",
+    "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hot-toast": "^2.6.1"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/turbopack": "4.3.3",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
-    "tailwindcss": "4.3.3"
+    "tailwindcss": "^4.3.3"
   }
 }
