@@ -2,6 +2,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ListingCard from "@/components/ListingCard";
 import HomeSections from "@/components/HomeSections";
+import Faq from "@/components/Faq";
 import { getData } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
@@ -23,11 +24,6 @@ export default async function Home() {
           <input name="search" placeholder="Search phone, table, books..." className="min-w-0 flex-1 rounded-full px-4 text-ink outline-none" />
           <button className="rounded-full bg-accent px-6 py-3 font-semibold text-ink">Search</button>
         </form>
-        <div className="mt-5 flex flex-wrap justify-center gap-2">
-          {categories.map((c) => (
-            <Link key={c._id} href={`/listings?category=${c._id}`} className="rounded-full bg-white/10 px-4 py-1.5 text-sm hover:bg-white/25">{c.name}</Link>
-          ))}
-        </div>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/register" className="rounded-full bg-accent px-7 py-3 font-semibold text-ink">Start Selling</Link>
           <Link href="/listings" className="rounded-full border border-white px-7 py-3 font-semibold">Explore Listings</Link>
@@ -45,6 +41,7 @@ export default async function Home() {
       </div>
 
       <HomeSections categories={categories} />
+      <Faq />
 
       <section className="wrap">
         <div className="rounded-3xl bg-brand px-6 py-14 text-center text-white">
