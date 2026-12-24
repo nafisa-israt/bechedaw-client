@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
+import PasswordInput from "./PasswordInput";
 
 const field = "w-full rounded-lg border border-black/15 bg-white px-3 py-2";
 
@@ -35,7 +36,8 @@ export default function AuthForm({ mode }) {
         </>
       )}
       <input name="email" type="email" required placeholder="Email" className={field} />
-      <input name="password" type="password" required minLength={6} placeholder="Password" className={field} />
+      <PasswordInput />
+{!isRegister && <Link href="/forgot-password" className="block text-right text-sm text-brand">Forgot password?</Link>}
       {isRegister && (
         <select name="role" className={field}>
           <option value="user">I want to Buy</option>
