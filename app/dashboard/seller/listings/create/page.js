@@ -43,6 +43,8 @@ export default function Page() {
       </select>
       <input name="price" type="number" min="1" required placeholder="Price (BDT)" className={field} />
       <input name="location" required placeholder="Location" className={field} />
+      <input name="usedFor" required placeholder="Used for (e.g. 8 months)" className={field} />
+<input name="originalPrice" type="number" min="1" placeholder="Price when new (BDT)" className={field} />
       <input name="images" required placeholder="Image URLs (https, comma separated)" className={field} />
       <button disabled={loading} className="w-full rounded-lg bg-brand py-2.5 text-white disabled:opacity-60">
         {loading ? "Submitting..." : "Submit listing"}
