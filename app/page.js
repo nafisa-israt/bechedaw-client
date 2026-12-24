@@ -13,16 +13,24 @@ export default async function Home() {
 
   return (
     <>
-      <div className="bg-brand bg-cover bg-center px-4 py-24 text-center text-white" style={{ backgroundImage: "linear-gradient(rgba(10,35,28,.72), rgba(10,35,28,.72)), url(/items/hero.jpg)" }}>
-        <h1 className="text-4xl font-extrabold md:text-5xl">Find it used. Buy it safely.</h1>
-        <p className="mx-auto mt-4 max-w-xl text-white/85">Pre-owned goods from approved sellers in your community.</p>
-        <form action="/listings" className="mx-auto mt-8 flex max-w-2xl gap-2 rounded-lg bg-white p-2">
-          <input name="search" placeholder="What are you looking for?" className="min-w-0 flex-1 px-3 text-ink outline-none" />
-          <button className="rounded-md bg-accent px-6 py-3 font-semibold text-ink">Search</button>
+      <div className="bg-brand px-4 py-20 text-center text-white" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px)", backgroundSize: "22px 22px" }}>
+        <p className="mx-auto w-fit rounded-full border border-accent px-4 py-1 text-sm text-accent">Approved sellers · Reviewed listings</p>
+        <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">
+          Old to you. <span className="text-accent">New to someone.</span>
+        </h1>
+        <p className="mx-auto mt-4 max-w-xl text-white/80">Buy and sell pre-owned goods safely in your community.</p>
+        <form action="/listings" className="mx-auto mt-8 flex max-w-2xl gap-2 rounded-full bg-white p-2 shadow-2xl">
+          <input name="search" placeholder="Search phone, table, books..." className="min-w-0 flex-1 rounded-full px-4 text-ink outline-none" />
+          <button className="rounded-full bg-accent px-6 py-3 font-semibold text-ink">Search</button>
         </form>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/register" className="rounded-md bg-accent px-6 py-3 font-semibold text-ink">Start Selling</Link>
-          <Link href="/listings" className="rounded-md border border-white px-6 py-3 font-semibold">Explore Listings</Link>
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
+          {categories.map((c) => (
+            <Link key={c._id} href={`/listings?category=${c._id}`} className="rounded-full bg-white/10 px-4 py-1.5 text-sm hover:bg-white/25">{c.name}</Link>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link href="/register" className="rounded-full bg-accent px-7 py-3 font-semibold text-ink">Start Selling</Link>
+          <Link href="/listings" className="rounded-full border border-white px-7 py-3 font-semibold">Explore Listings</Link>
         </div>
       </div>
 
