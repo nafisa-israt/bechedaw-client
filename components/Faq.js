@@ -10,7 +10,7 @@ const faqs = [
 
 export default function Faq() {
   return (
-    <section className="bg-brand py-16 text-white">
+    <section className="mb-20 bg-brand py-16 text-white">
       <div className="wrap grid gap-10 md:grid-cols-[1fr_1.5fr]">
         <div>
           <p className="tag inline-block text-ink">Help</p>
