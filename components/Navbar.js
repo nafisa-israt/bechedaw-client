@@ -8,23 +8,19 @@ const links = [["Home", "/"], ["Browse Listings", "/listings"], ["Categories", "
 
 export default function Navbar() {
   const path = usePathname();
-  const items = links.map(([name, href]) => {
-    const active = href === "/" ? path === "/" : path.startsWith(href);
-    return (
-      <Link key={href} href={href} className={`whitespace-nowrap rounded-full px-4 py-2 transition ${active ? "bg-brand text-white shadow" : "hover:bg-accent/25"}`}>{name}</Link>
-    );
-  });
+  const items = links.map(([name, href]) => <Link key={href} href={href} className={`whitespace-nowrap border-b-2 py-1 ${path === href ? "border-brick font-bold" : "border-transparent"}`}>{name}</Link>);
   return (
-    <header className="sticky top-0 z-40 border-b-4 border-accent bg-white/95 shadow-sm backdrop-blur">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+    <header className="sticky top-0 z-40 border-b border-ink bg-paper">
+      <nav className="wrap flex items-center gap-7 py-3">
         <Logo />
-        <div className="hidden gap-1 rounded-full border border-black/10 bg-paper p-1 text-sm font-semibold lg:flex">{items}</div>
-        <div className="flex items-center gap-3">
-          <details className="relative lg:hidden">
-            <summary className="cursor-pointer list-none text-2xl" aria-label="Menu">☰</summary>
-            <div className="absolute right-0 mt-2 flex w-52 flex-col gap-1 rounded-2xl border bg-white p-3 text-sm font-semibold shadow-xl">{items}</div>
-          </details>
+        <div className="hidden gap-6 text-sm lg:flex">{items}</div>
+        <form action="/listings" className="ml-auto hidden md:block"><input name="search" aria-label="Search" placeholder="Search listings" className="w-48 border-b border-ink bg-transparent py-1 text-sm" /></form>
+        <div className="ml-auto flex items-center gap-3 md:ml-0">
           <UserMenu />
+          <details key={path} className="relative lg:hidden">
+            <summary className="cursor-pointer list-none text-2xl" aria-label="Menu">☰</summary>
+            <div className="absolute right-0 mt-3 flex w-52 flex-col gap-2 border border-ink bg-paper p-4 text-sm">{items}</div>
+          </details>
         </div>
       </nav>
     </header>

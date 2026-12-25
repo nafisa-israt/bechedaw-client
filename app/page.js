@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ListingCard from "@/components/ListingCard";
-import Story from "@/components/Story";
+import Handover from "@/components/Handover";
 import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
 import { getData } from "@/lib/api";
@@ -20,23 +20,23 @@ export default async function Home() {
     <>
       <section className="wrap grid items-center gap-12 py-16 md:grid-cols-2">
         <div>
-          <h1 className="text-5xl font-bold leading-tight md:text-6xl">Good things, used well, <em className="text-brick">sold safely.</em></h1>
-          <p className="mt-5 max-w-md text-lg opacity-70">Buy and sell pre-owned goods with approved sellers in your community.</p>
+          <h1 className="text-5xl font-bold leading-tight md:text-6xl">Good things, used well, <em className="text-brick">sold on.</em></h1>
+          <p className="mt-5 max-w-md text-lg opacity-70">That study table, last year’s phone, your HSC books: someone nearby needs them. Sellers are approved before they can post.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/register" className="btn btn-fill">Start Selling</Link>
             <Link href="/listings" className="btn text-brand">Explore Listings</Link>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4">
-          {listings.slice(0, 3).map((item, i) => (
-            <Link key={item._id} href={`/listings/${item._id}`} className={`rounded-2xl bg-white p-2 shadow-lg transition hover:rotate-0 ${i === 0 ? "row-span-2 -rotate-2" : "rotate-2"}`}>
-              <img src={item.images[0]} alt={item.title} className={`w-full rounded-xl object-cover ${i === 0 ? "h-full" : "aspect-square"}`} />
-            </Link>
-          ))}
-        </div>
+        <Handover item={listings[0]} />
       </section>
 
-      <Story />
+      <section className="border-y border-ink">
+        <ol className="wrap grid md:grid-cols-4">
+          {[["Create your account", "Join as a buyer or a seller."], ["List or browse", "Post an item, or find one near you."], ["Pay securely", "Our server verifies every payment."], ["Receive and review", "Confirm delivery, then rate the seller."]].map(([name, text], i) => (
+            <li key={name} className="border-ink/20 py-6 md:border-l md:px-5"><b className="text-brick">{i + 1}. {name}</b><p className="text-sm">{text}</p></li>
+          ))}
+        </ol>
+      </section>
 
       <section className="wrap section">
         <h2 className="title">Featured Listings</h2>
@@ -48,7 +48,7 @@ export default async function Home() {
         <h2 className="title">Popular Categories</h2>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {categories.map((c) => (
-            <Link key={c._id} href={`/listings?category=${c._id}`} className="flex justify-between rounded-2xl border border-brand/20 bg-white px-6 py-7 text-lg font-bold transition hover:bg-brand hover:text-white">{c.name}<span>→</span></Link>
+            <Link key={c._id} href={`/listings?category=${c._id}`} className="flex justify-between border-t border-ink py-5 text-lg font-bold hover:text-brick">{c.name}<span>→</span></Link>
           ))}
         </div>
       </section>
