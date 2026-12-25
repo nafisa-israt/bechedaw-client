@@ -23,7 +23,9 @@ export default function AuthForm({ mode }) {
     setLoading(false);
     if (error) return toast.error(error.message || "Something went wrong");
     toast.success(isRegister ? "Account created" : "Logged in");
-    router.push("/");
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+window.location.href = "/";
+    window.location.href = "/";
   }
 
   return (
