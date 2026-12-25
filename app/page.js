@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
 import ListingCard from "@/components/ListingCard";
 import HomeSections from "@/components/HomeSections";
 import Faq from "@/components/Faq";
@@ -8,47 +7,44 @@ import { getData } from "@/lib/api";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const listings = await getData("/api/listings?featured=true").then((r) => r.data).catch(() => []);
   const categories = await getData("/api/categories").catch(() => []);
+  const featured = await getData("/api/listings?featured=true").then((r) => r.data).catch(() => []);
   const names = Object.fromEntries(categories.map((c) => [c._id, c.name]));
+  const first = [...new Map(featured.map((i) => [i.categoryId, i])).values()];
+  const listings = [...first, ...featured.filter((i) => !first.includes(i))].slice(0, 6);
 
   return (
     <>
-      <div className="bg-brand px-4 py-20 text-center text-white" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px)", backgroundSize: "22px 22px" }}>
-        <p className="mx-auto w-fit rounded-full border border-accent px-4 py-1 text-sm text-accent">Approved sellers · Reviewed listings</p>
-        <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">
-          Old to you. <span className="text-accent">New to someone.</span>
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl text-white/80">Buy and sell pre-owned goods safely in your community.</p>
-        <form action="/listings" className="mx-auto mt-8 flex max-w-2xl gap-2 rounded-full bg-white p-2 shadow-2xl">
-          <input name="search" placeholder="Search phone, table, books..." className="min-w-0 flex-1 rounded-full px-4 text-ink outline-none" />
-          <button className="rounded-full bg-accent px-6 py-3 font-semibold text-ink">Search</button>
-        </form>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/register" className="rounded-full bg-accent px-7 py-3 font-semibold text-ink">Start Selling</Link>
-          <Link href="/listings" className="rounded-full border border-white px-7 py-3 font-semibold">Explore Listings</Link>
-        </div>
-      </div>
-
-      <div className="wrap">
-        <Reveal>
-          <h2>Featured Listings</h2>
-          {listings.length === 0 && <p>No featured listings yet.</p>}
-          <div className="grid-cards">
-            {listings.map((item) => <ListingCard key={item._id} item={item} category={names[item.categoryId]} />)}
+      <section className="border-b border-black/10 bg-white">
+        <div className="wrap grid items-center gap-12 py-16 md:grid-cols-2">
+          <div>
+            <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">Good things, used well, sold safely.</h1>
+            <p className="mt-5 max-w-md text-lg opacity-65">Buy and sell pre-owned goods with approved sellers in your community.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/register" className="btn btn-fill">Start Selling</Link>
+              <Link href="/listings" className="btn">Explore Listings</Link>
+            </div>
           </div>
-        </Reveal>
-      </div>
+          <div className="grid grid-cols-2 gap-3">
+            {listings.slice(0, 3).map((item, i) => (
+              <Link key={item._id} href={`/listings/${item._id}`} className={i === 0 ? "col-span-2" : ""}>
+                <img src={item.images[0]} alt={item.title} className={`w-full rounded-2xl object-cover ${i === 0 ? "aspect-[16/9]" : "aspect-square"}`} />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section">
+        <h2 className="title">Featured Listings</h2>
+        {listings.length === 0 && <p>No featured listings yet.</p>}
+        <div className="grid-cards">
+          {listings.map((item) => <ListingCard key={item._id} item={item} category={names[item.categoryId]} />)}
+        </div>
+      </section>
 
       <HomeSections categories={categories} />
       <Faq />
-
-      <section className="wrap">
-        <div className="rounded-3xl bg-brand px-6 py-14 text-center text-white">
-          <h2 className="mb-6 text-3xl font-extrabold">Have something you no longer use?</h2>
-          <Link href="/register" className="btn btn-fill">Start Selling</Link>
-        </div>
-      </section>
     </>
   );
 }

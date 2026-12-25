@@ -1,0 +1,29 @@
+[33m5c9e8ac[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m feat: add about, contact and categories pages
+[33m6dbd5e4[m style: redesign navbar and common questions
+[33mfbbab0b[m feat: show common questions on home page
+[33mb215e09[m feat: add common questions section
+[33m1f231a9[m feat: show used duration and original price
+[33mac74b7c[m feat: add instant answers for common questions
+[33m604588a[m fix: restore browse and listing details pages
+[33m92c2a87[m feat: add admin sidebar links
+[33m79af7ef[m feat: add admin management pages and charts
+[33m27cfa5a[m feat: add profile and become seller pages
+[33me9ac0b9[m feat: add seller listing edit and delete
+[33mfafff56[m feat: add dashboard sidebar and route protection
+[33m217b1ba[m style: redesign home page sections
+[33m6347418[m feat: add animated category and benefit cards
+[33m22a2532[m style: improve hero layout and section spacing
+[33me0d048c[m fix: install missing motion dependency
+[33mb26003d[m fix: add missing user menu component
+[33m9e034b9[m feat: add buyer and seller order dashboards
+[33m32b9ddd[m feat: add checkout and payment result pages
+[33m85984a7[m style: redesign home page layout
+[33mbb0e7df[m style: redesign navbar, footer and listing cards
+[33m2a88dd1[m feat: build complete home page sections
+[33m5a34236[m feat: add scroll reveal animation
+[33me28536e[m feat: renamed product images
+[33m0006f9e[m feat: add demo product images
+[33me5a529a[m feat: configure better-auth with roles and jwt
+[33m4cb4d2b[m feat: add bechedaw logo to navbar and footer
+[33m008d373[m first commit
+[33m7f25530[m Initial commit from Create Next App
