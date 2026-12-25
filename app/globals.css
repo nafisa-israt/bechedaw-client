@@ -33,3 +33,12 @@ main aside .bg-accent { background:var(--color-ink); color:var(--color-paper); }
 @keyframes hand { 0%,25%{transform:translateX(0)} 55%,85%{transform:translateX(100%)} 100%{transform:translateX(0)} }
 @keyframes sold { 0%,50%{opacity:0;transform:scale(1.5) rotate(-12deg)} 58%,85%{opacity:1;transform:rotate(-12deg)} 92%,100%{opacity:0} }
 @media (prefers-reduced-motion:reduce) { .hand,.sold { animation:none; } .sold { opacity:0; } }
+
+body {
+  background-color: #f6f1e7;
+  background-image:
+    radial-gradient(at 8% 10%, rgba(227, 169, 47, .32), transparent 45%),
+    radial-gradient(at 92% 25%, rgba(31, 77, 58, .22), transparent 45%),
+    radial-gradient(at 50% 95%, rgba(178, 60, 23, .18), transparent 50%);
+  background-attachment: fixed;
+}
