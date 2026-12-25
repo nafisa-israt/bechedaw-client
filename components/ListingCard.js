@@ -1,24 +1,20 @@
 import Link from "next/link";
-import Image from "next/image";
 
 export default function ListingCard({ item, category }) {
   return (
     <article className="card">
-      {item.images?.[0] && (
-        <Image
-          src={item.images[0]}
-          alt={item.title}
-          width={600}
-          height={400}
-          className="card-img"
-        />
-      )}
+      <div className="relative">
+        <img src={item.images?.[0]} alt={item.title} className="card-img" />
+        <span className="absolute left-3 top-3 rounded-full bg-paper px-3 py-1 text-xs font-bold capitalize text-brick">{item.condition}</span>
+      </div>
       <div className="card-body">
-        <span className="tag">৳{Number(item.price).toLocaleString()}</span>
-        <h3 className="font-bold">{item.title}</h3>
-        <p className="line-clamp-2 text-sm opacity-70">{item.description}</p>
-        <p className="text-xs opacity-60">{category} · {item.condition} · {item.location}</p>
-        <Link href={`/listings/${item._id}`} className="mt-auto font-semibold text-brand underline">View Details</Link>
+        <p className="text-xs opacity-60">{category} · {item.location}</p>
+        <h3 className="line-clamp-1 text-lg font-bold">{item.title}</h3>
+        <p className="line-clamp-2 text-sm opacity-65">{item.description}</p>
+        <div className="mt-auto flex items-center justify-between pt-3">
+          <span className="tag">৳{Number(item.price).toLocaleString()}</span>
+          <Link href={`/listings/${item._id}`} className="text-sm font-bold text-brand underline">View Details</Link>
+        </div>
       </div>
     </article>
   );
