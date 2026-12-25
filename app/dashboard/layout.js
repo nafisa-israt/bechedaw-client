@@ -5,9 +5,9 @@ import { useEffect } from "react";
 import { authClient } from "@/lib/auth-client";
 
 const menus = {
- admin: ["", "users", "sellers", "listings", "categories", "orders", "payments", "reviews", "analytics"].map((s) => [s || "overview", `/dashboard/admin${s && `/${s}`}`]),
-  user: [["Overview", "/dashboard/user"], ["My Orders", "/dashboard/user/orders"], ["Become Seller", "/dashboard/user/become-seller"], ["Profile", "/dashboard/user/profile"]],
-  seller: [["Overview", "/dashboard/seller"], ["My Listings", "/dashboard/seller/listings"], ["Add Listing", "/dashboard/seller/listings/create"], ["My Sales", "/dashboard/seller/sales"], ["My Purchases", "/dashboard/seller/orders"], ["Profile", "/dashboard/seller/profile"]],
+  admin: ["", "users", "sellers", "listings", "categories", "orders", "payments", "reviews", "analytics"].map((s) => [s || "overview", `/dashboard/admin${s && `/${s}`}`]),
+  user: [["Overview", "/dashboard/user"], ["My Orders", "/dashboard/user/orders"], ["My Reviews", "/dashboard/user/reviews"], ["Wishlist", "/dashboard/user/wishlist"], ["Notifications", "/dashboard/user/notifications"], ["Become Seller", "/dashboard/user/become-seller"], ["Profile", "/dashboard/user/profile"]],
+  seller: [["Overview", "/dashboard/seller"], ["My Listings", "/dashboard/seller/listings"], ["Add Listing", "/dashboard/seller/listings/create"], ["My Sales", "/dashboard/seller/sales"], ["My Purchases", "/dashboard/seller/orders"], ["Wishlist", "/dashboard/seller/wishlist"], ["Notifications", "/dashboard/seller/notifications"], ["Profile", "/dashboard/seller/profile"]],
 };
 
 export default function Layout({ children }) {
@@ -32,7 +32,7 @@ export default function Layout({ children }) {
         <p className="mb-4 font-bold">{data.user.name}</p>
         <nav className="flex flex-wrap gap-2 md:flex-col">
           {menus[role]?.map(([name, href]) => (
-            <Link key={href} href={href} className={`rounded px-3 py-2 text-sm ${path === href ? "bg-accent text-ink" : "hover:bg-white/10"}`}>{name}</Link>
+            <Link key={href} href={href} className={`rounded px-3 py-2 text-sm capitalize ${path === href ? "bg-accent text-ink" : "hover:bg-white/10"}`}>{name}</Link>
           ))}
         </nav>
       </aside>

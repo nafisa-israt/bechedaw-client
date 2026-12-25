@@ -3,6 +3,7 @@ import ListingCard from "@/components/ListingCard";
 import HomeSections from "@/components/HomeSections";
 import Faq from "@/components/Faq";
 import { getData } from "@/lib/api";
+import Testimonials from "@/components/Testimonials";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +45,7 @@ export default async function Home() {
       </section>
 
       <HomeSections categories={categories} />
+      <Testimonials />
       <Faq />
     </>
   );
