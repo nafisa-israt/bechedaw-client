@@ -1,10 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function ListingCard({ item, category }) {
   return (
     <article className="card">
       <div className="relative">
-        <img src={item.images?.[0]} alt={item.title} className="card-img" />
+        <Image src={item.images?.[0] || "/placeholder.png"} alt={item.title} width={640} height={480} className="card-img" />
         <span className="absolute left-0 top-0 bg-paper py-1 pr-3 text-xs font-bold capitalize">{item.status === "sold" ? "Sold" : item.condition}</span>
       </div>
       <div className="card-body">
