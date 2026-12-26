@@ -1,13 +1,15 @@
 import Link from "next/link";
 import ListingCard from "@/components/ListingCard";
 import Handover from "@/components/Handover";
+import Rail from "@/components/Rail";
 import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
 import { getData } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 
-const reasons = [["Verified Sellers", "Approved by an admin."], ["Moderated Listings", "Checked before going live."], ["Secure Payments", "Verified on our server."], ["Community Reviews", "Written after delivery."], ["AI Shopping Assistant", "Describe what you need."]];
+const steps = [["Create your account", "Join as a buyer or a seller."], ["List or browse", "Post an item or find one."], ["Pay securely", "Every payment is verified."], ["Receive and review", "Then rate your seller."]];
+const reasons = ["Verified Sellers", "Moderated Listings", "Secure Payments", "Community Reviews", "AI Shopping Assistant"];
 
 export default async function Home() {
   const categories = await getData("/api/categories").catch(() => []);
@@ -18,52 +20,50 @@ export default async function Home() {
 
   return (
     <>
-      <section className="wrap grid items-center gap-12 py-16 md:grid-cols-2">
-        <div>
-          <h1 className="text-5xl font-bold leading-tight md:text-6xl">Good things, used well, <em className="text-brick">sold on.</em></h1>
-          <p className="mt-5 max-w-md text-lg opacity-70">That study table, last year’s phone, your HSC books: someone nearby needs them. Sellers are approved before they can post.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/register" className="btn btn-fill">Start Selling</Link>
-            <Link href="/listings" className="btn text-brand">Explore Listings</Link>
+      <section className="border-b-2 border-ink bg-accent">
+        <div className="wrap grid items-center gap-12 py-16 md:grid-cols-2">
+          <div>
+            <p className="w-fit rounded-full bg-ink px-4 py-1 text-sm font-bold text-white">The second-hand marketplace</p>
+            <h1 className="mt-5 text-5xl font-extrabold leading-[1.02] md:text-7xl">You used it. Let someone love it again.</h1>
+            <p className="mt-5 max-w-md text-lg">Buy and sell pre-owned goods with approved sellers near you.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/register" className="btn btn-fill">Start Selling</Link>
+              <Link href="/listings" className="btn bg-white">Explore Listings</Link>
+            </div>
           </div>
+          <Handover item={listings[0]} />
         </div>
-        <Handover item={listings[0]} />
       </section>
 
-      <section className="border-y border-ink">
-        <ol className="wrap grid md:grid-cols-4">
-          {[["Create your account", "Join as a buyer or a seller."], ["List or browse", "Post an item, or find one near you."], ["Pay securely", "Our server verifies every payment."], ["Receive and review", "Confirm delivery, then rate the seller."]].map(([name, text], i) => (
-            <li key={name} className="border-ink/20 py-6 md:border-l md:px-5"><b className="text-brick">{i + 1}. {name}</b><p className="text-sm">{text}</p></li>
-          ))}
-        </ol>
-      </section>
+      <Rail items={featured.slice(0, 12)} />
 
       <section className="wrap section">
-        <h2 className="title">Featured Listings</h2>
+        <h2>Featured Listings</h2>
         {listings.length === 0 && <p>No featured listings yet.</p>}
         <div className="grid-cards">{listings.map((item) => <ListingCard key={item._id} item={item} category={names[item.categoryId]} />)}</div>
       </section>
 
       <section className="wrap">
         <h2 className="title">Popular Categories</h2>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          {categories.map((c) => (
-            <Link key={c._id} href={`/listings?category=${c._id}`} className="flex justify-between border-t border-ink py-5 text-lg font-bold hover:text-brick">{c.name}<span>→</span></Link>
-          ))}
-        </div>
+        <div className="rows">{categories.map((c) => <Link key={c._id} href={`/listings?category=${c._id}`} className="text-xl transition hover:-rotate-2">{c.name} →</Link>)}</div>
       </section>
 
       <section className="wrap section">
+        <h2>How Bechedaw.com Works</h2>
+        <div className="rows">{steps.map(([name, text], i) => <div key={name}><span className="text-4xl">{i + 1}</span><p>{name}</p><p className="text-sm font-normal">{text}</p></div>)}</div>
+      </section>
+
+      <section className="wrap">
         <h2 className="title">Why Choose Bechedaw.com?</h2>
-        <div className="rows">{reasons.map(([name, text]) => <div key={name}>{name}<p className="text-sm font-normal opacity-65">{text}</p></div>)}</div>
+        <div className="flex flex-wrap gap-3">{reasons.map((r) => <span key={r} className="rounded-full border-2 border-ink bg-white px-5 py-3 font-bold">✓ {r}</span>)}</div>
       </section>
 
       <Testimonials />
-      <Faq />
+      <div className="mt-16"><Faq /></div>
 
       <section className="wrap text-center">
-        <h2 className="mb-6 text-3xl font-bold">Have something you no longer use?</h2>
-        <Link href="/register" className="btn btn-fill mb-16">Start Selling</Link>
+        <h2 className="mb-6 text-4xl font-extrabold">Something gathering dust at home?</h2>
+        <Link href="/register" className="btn btn-fill">Start Selling</Link>
       </section>
     </>
   );

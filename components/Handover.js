@@ -1,20 +1,31 @@
+"use client";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+
+const scenes = [["Used by you", "You enjoy it first.", "#cfe8d2"], ["Listed on Bechedaw", "You no longer need it, so you post it.", "#ffffff"], ["Loved again", "Someone nearby takes it home.", "#ffd6c2"]];
+
 export default function Handover({ item }) {
-  if (!item) return <div className="aspect-[4/3] border border-dashed border-ink/40 p-8">The first item is waiting to be listed.</div>;
-  const saved = item.originalPrice - item.price;
+  const [step, setStep] = useState(0);
+  const still = useReducedMotion();
+  useEffect(() => {
+    if (still) return;
+    const t = setTimeout(() => setStep((step + 1) % 3), 3000);
+    return () => clearTimeout(t);
+  }, [step, still]);
+  const [name, text, color] = scenes[step];
   return (
-    <figure>
-      <div className="relative overflow-hidden border-b-8 border-ink">
-        <div className="hand relative w-1/2 p-2">
-          <img src={item.images[0]} alt={item.title} className="aspect-square w-full border border-ink/20 bg-white object-cover" />
-          <span className="sold absolute left-4 top-6 border-4 border-brick bg-paper px-3 text-xl font-extrabold text-brick">SOLD</span>
+    <div className="relative mx-auto w-full max-w-md">
+      <motion.div animate={{ backgroundColor: color }} className="rounded-[32px] border-2 border-ink p-5 text-ink shadow-[10px_10px_0_#191714]">
+        <div className="relative aspect-square overflow-hidden rounded-2xl bg-white">
+          <AnimatePresence mode="popLayout">
+            <motion.img key={step} src={item?.images?.[0] || "/items/table.jpg"} alt={item?.title || "Pre-owned item"} initial={{ x: "100%", rotate: 8 }} animate={{ x: 0, rotate: 0 }} exit={{ x: "-100%", rotate: -8 }} transition={{ type: "spring", stiffness: 80, damping: 16 }} className="h-full w-full object-cover" />
+          </AnimatePresence>
+          {step > 0 && <motion.span key={name} initial={{ scale: 2, opacity: 0 }} animate={{ scale: 1, opacity: 1, rotate: -8 }} className="absolute left-4 top-4 rounded-lg border-4 border-brick bg-white px-3 font-extrabold text-brick">{step === 1 ? "FOR SALE" : "SOLD"}</motion.span>}
         </div>
-      </div>
-      <div className="mt-2 flex justify-between text-sm font-bold"><span>Seller’s shelf</span><span>Buyer’s home</span></div>
-      <figcaption className="mt-5 flex flex-wrap items-baseline gap-3 border-t border-ink/30 pt-3">
-        <span className="line-clamp-2 flex-1">{item.title}</span>
-        <b className="text-2xl text-brick">৳{item.price.toLocaleString()}</b>
-        {saved > 0 && <span className="text-sm">৳{saved.toLocaleString()} less than new</span>}
-      </figcaption>
-    </figure>
+        <p className="mt-4 text-2xl font-extrabold">{name}</p>
+        <p className="text-sm">{text}</p>
+        <div className="mt-3 flex gap-2">{scenes.map((s, i) => <button key={s[0]} aria-label={s[0]} onClick={() => setStep(i)} className={`h-2 flex-1 rounded-full ${i <= step ? "bg-ink" : "bg-ink/20"}`} />)}</div>
+      </motion.div>
+    </div>
   );
 }
