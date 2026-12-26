@@ -1,20 +1,25 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { sendData } from "@/lib/api";
+import { API, sendData } from "@/lib/api";
 
-export default function Receipt() {
+export default function Receipt({ sessionId }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   useEffect(() => {
-    sendData("/api/orders?as=buyer", "GET")
+    fetch(`${API}/api/orders/verify?session_id=${encodeURIComponent(sessionId || "")}`)
+      .then(async (res) => {
+        const result = await res.json();
+        if (!res.ok || result.status === "sold") throw new Error(result.message);
+        return sendData("/api/orders?as=buyer", "GET");
+      })
       .then((r) => {
         const order = r.list.find((o) => o.paymentStatus === "paid");
         if (!order) throw new Error("No paid order found.");
         return sendData(`/api/extra/orders/${order._id}`, "GET");
       })
       .then(setData).catch((e) => setError(e.message));
-  }, []);
+  }, [sessionId]);
   if (error) return <p className="page">{error}</p>;
   if (!data) return <p className="page">Printing your receipt...</p>;
   const { order, transactionId } = data;

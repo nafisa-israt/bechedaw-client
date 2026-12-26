@@ -1,13 +1,14 @@
 import Link from "next/link";
 import Receipt from "@/components/Receipt";
 
-export default async function Page({ params }) {
+export default async function Page({ params, searchParams }) {
   const { result } = await params;
-  if (result === "success") return <Receipt />;
+  const { session_id } = await searchParams;
+  if (result === "success") return <Receipt sessionId={session_id} />;
   return (
     <div className="page text-center">
-      <h1>{result === "sold" ? "Item already sold. Your money is being refunded." : "Payment failed."}</h1>
-      <Link href="/" className="btn">Go home</Link>
+      <h1>Payment failed or cancelled.</h1>
+      <Link href="/listings" className="btn">Back to listings</Link>
     </div>
   );
 }
