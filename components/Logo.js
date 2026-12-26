@@ -1,16 +1,14 @@
 import Link from "next/link";
 
-export default function Logo({ light = false }) {
+export default function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2">
-      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-        <path d="M4 7a3 3 0 0 1 3-3h12l13 13a3 3 0 0 1 0 4L21 32a3 3 0 0 1-4 0L4 19Z" fill="#f2a93b" />
-        <circle cx="11" cy="11" r="3" fill="#0f4c3a" />
-        <path d="M15 17h5a3 3 0 0 1 0 6h-5Zm0 0v-3" stroke="#0f4c3a" strokeWidth="2.5" fill="none" strokeLinejoin="round" />
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <circle cx="21" cy="21" r="21" fill="#c23b22" />
+        <path d="M11 19a10 10 0 0 1 18-4m2 8a10 10 0 0 1-18 4" stroke="#f3e6cf" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+        <path d="M30 8v8h-8M12 34v-8h8" stroke="#f2b84b" strokeWidth="3" fill="none" />
       </svg>
-      <span className={`text-2xl font-bold ${light ? "text-white" : "text-brand"}`}>
-        Bechedaw.com
-      </span>
+      <span className="text-2xl tracking-wide" style={{ fontFamily: "Anton, sans-serif" }}>BECHE<span className="text-accent">DAW</span></span>
     </Link>
   );
 }

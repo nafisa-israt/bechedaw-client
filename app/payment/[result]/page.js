@@ -1,12 +1,12 @@
 import Link from "next/link";
-
-const text = { success: "Payment successful!", failed: "Payment failed.", sold: "Item already sold. Your money is being refunded." };
+import Receipt from "@/components/Receipt";
 
 export default async function Page({ params }) {
   const { result } = await params;
+  if (result === "success") return <Receipt />;
   return (
     <div className="page text-center">
-      <h1>{text[result] || text.failed}</h1>
+      <h1>{result === "sold" ? "Item already sold. Your money is being refunded." : "Payment failed."}</h1>
       <Link href="/" className="btn">Go home</Link>
     </div>
   );
